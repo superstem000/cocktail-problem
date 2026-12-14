@@ -1,0 +1,108 @@
+{
+  "grid": "half-decade steps from 1e-3 (1e-3, 3e-3, 1e-2, ...)",
+  "trial_steps": 2000,
+  "new_trials_per_model": 6,
+  "score": "best average of clean and noisy val SI-SDRi during the trial",
+  "diverged": "NaN, or last epoch more than 1.0 dB below the trial's best",
+  "safety_rule": "if the peak's next-higher lr diverged and the next-lower lr is within 0.2 dB, choose the lower",
+  "convtasnet": {
+    "trials": [
+      {
+        "lr": 0.001,
+        "run": "pilot_convtasnet",
+        "score": 3.2,
+        "status": "ok"
+      },
+      {
+        "lr": 0.003,
+        "run": "lr_convtasnet_3e-3",
+        "score": 2.62,
+        "status": "ok"
+      },
+      {
+        "lr": 0.0003,
+        "run": "lr_convtasnet_3e-4",
+        "score": 3.17,
+        "status": "ok"
+      },
+      {
+        "lr": 0.0001,
+        "run": "lr_convtasnet_1e-4",
+        "score": 2.33,
+        "status": "ok"
+      },
+      {
+        "lr": 0.01,
+        "run": "lr_convtasnet_1e-2",
+        "score": 0.81,
+        "status": "ok"
+      },
+      {
+        "lr": 3e-05,
+        "run": "lr_convtasnet_3e-5",
+        "score": 1.48,
+        "status": "ok"
+      },
+      {
+        "lr": 0.03,
+        "run": "lr_convtasnet_3e-2",
+        "score": 0.82,
+        "status": "ok"
+      }
+    ],
+    "peak_lr": 0.001,
+    "chosen_lr": 0.001,
+    "chosen_run": "pilot_convtasnet",
+    "safety_rule_applied": false
+  },
+  "blstm": {
+    "trials": [
+      {
+        "lr": 0.001,
+        "run": "pilot_blstm",
+        "score": 3.82,
+        "status": "ok"
+      },
+      {
+        "lr": 0.003,
+        "run": "lr_blstm_3e-3",
+        "score": 3.59,
+        "status": "ok"
+      },
+      {
+        "lr": 0.0003,
+        "run": "lr_blstm_3e-4",
+        "score": 3.46,
+        "status": "ok"
+      },
+      {
+        "lr": 0.0001,
+        "run": "lr_blstm_1e-4",
+        "score": 2.71,
+        "status": "ok"
+      },
+      {
+        "lr": 0.01,
+        "run": "lr_blstm_1e-2",
+        "score": 2.4,
+        "status": "ok"
+      },
+      {
+        "lr": 3e-05,
+        "run": "lr_blstm_3e-5",
+        "score": 2.04,
+        "status": "ok"
+      },
+      {
+        "lr": 0.03,
+        "run": "lr_blstm_3e-2",
+        "score": 0.36,
+        "status": "ok"
+      }
+    ],
+    "peak_lr": 0.001,
+    "chosen_lr": 0.001,
+    "chosen_run": "pilot_blstm",
+    "safety_rule_applied": false
+  }
+}

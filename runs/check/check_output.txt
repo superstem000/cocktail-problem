@@ -1,0 +1,85 @@
+﻿
+== data files ==
+train: 99.5 hours, 251 speakers, 27269 utterances
+[PASS] train: utterances fit inside the audio file 
+[PASS] train: every utterance is at least 4 s 
+[PASS] train: utterance levels are reasonable (-33.5 to -11.9 dBFS, median -24.5)
+val: 4.8 hours, 40 speakers, 1940 utterances
+[PASS] val: utterances fit inside the audio file 
+[PASS] val: every utterance is at least 4 s 
+[PASS] val: utterance levels are reasonable (-43.3 to -11.2 dBFS, median -24.4)
+[PASS] train and val speakers are disjoint (0 shared)
+noise: train (8, 1920032), val (8, 480000)
+noise environments: DKITCHEN, DLIVING, OMEETING, OOFFICE, PCAFETER, PSTATION, STRAFFIC, TBUS
+[PASS] noise: same environments in train and val 
+[PASS] noise: all values finite 
+[PASS] noise: no silent environment (-57.2 to -25.1 dBFS)
+
+== mixtures ==
+[PASS] shapes and dtypes 
+[PASS] clean mixture equals the sum of its targets (max error 1.2e-07)
+[PASS] mixture level within -35..-15 dBFS (-35.0 to -15.4)
+[PASS] peaks stay below 1 (max 0.990)
+[PASS] speaker gap within -5..5 dB (-4.9 to 5.0)
+[INFO] unprocessed SI-SDR of clean mixtures: mean 0.0 dB (expected near 0)
+[PASS] noisy mixtures are finite 
+[PASS] noise SNR within 5..20 dB (5.0 to 19.8)
+[PASS] same seed gives the same mixture 
+[INFO] example wavs written to C:\Users\bhpar\Desktop\CS\CS441\cocktail_problem\runs\check - listen to a few
+[INFO] building one batch of 4 (clean): 9 ms
+[INFO] building one batch of 4 (augmented): 18 ms
+
+== losses ==
+[PASS] identical signals score very high 
+[PASS] score does not depend on volume (difference 0.0000 dB)
+[PASS] swapped outputs still count as correct (125.0 dB)
+[PASS] noise at -6 dB gives about 6 dB (6.01 dB)
+
+== ideal mask upper bound for the BLSTM's STFT ==
+[INFO] ideal mask SI-SDRi on clean val mixtures: 12.4 dB
+[PASS] STFT settings allow good separation (ideal mask > 10 dB) 
+[INFO] ideal mask SI-SDRi on noisy val mixtures: 10.0 dB
+
+== blstm (amp=False) ==
+[INFO] 2.50M parameters
+[PASS] output shape for 32000 samples (got (2, 2, 32000))
+[PASS] output finite for 32000 samples 
+[PASS] output shape for 12345 samples (got (2, 2, 12345))
+[PASS] output finite for 12345 samples 
+[PASS] output shape for 80000 samples (got (2, 2, 80000))
+[PASS] output finite for 80000 samples 
+[PASS] every parameter gets a gradient []
+[PASS] all gradients finite []
+[PASS] checkpoint save/load gives identical outputs 
+[INFO] overfitting one batch for 300 steps...
+[INFO] unprocessed -0.1 dB, step 1 -0.0 dB, step 100 13.3 dB, step 300 15.2 dB
+[PASS] model can overfit one batch (+5 dB over unprocessed) 
+[INFO] batch 4: peak 0.23 of 6.4 GB, 178 ms per step
+[INFO] batch 8: peak 0.32 of 6.4 GB, 185 ms per step
+[INFO] batch 16: peak 0.50 of 6.4 GB, 198 ms per step
+
+== convtasnet (amp=True) ==
+[INFO] 2.50M parameters
+[PASS] output shape for 32000 samples (got (2, 2, 32000))
+[PASS] output finite for 32000 samples 
+[PASS] output shape for 12345 samples (got (2, 2, 12345))
+[PASS] output finite for 12345 samples 
+[PASS] output shape for 80000 samples (got (2, 2, 80000))
+[PASS] output finite for 80000 samples 
+[PASS] every parameter gets a gradient []
+[PASS] all gradients finite []
+[PASS] checkpoint save/load gives identical outputs 
+[INFO] overfitting one batch for 300 steps...
+[INFO] unprocessed -0.1 dB, step 1 -23.3 dB, step 100 16.2 dB, step 300 26.5 dB
+[PASS] model can overfit one batch (+5 dB over unprocessed) 
+[INFO] batch 4: peak 2.10 of 6.4 GB, 209 ms per step
+[INFO] batch 8: peak 4.13 of 6.4 GB, 374 ms per step
+[INFO] batch 16: peak 8.02 of 6.4 GB, 5456 ms per step  <- close to the limit, may spill to slow shared memory
+
+== steps that fit in 110 min ==
+[INFO] blstm batch 16 clean: 232 ms per step, validation 2s per epoch, about 28.2k steps
+[INFO] convtasnet batch 4 clean: 218 ms per step, validation 15s per epoch, about 28.4k steps
+[INFO] convtasnet batch 4 augmented: 227 ms per step, validation 15s per epoch, about 27.2k steps
+
+== summary ==
+all checks passed

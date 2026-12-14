@@ -1,0 +1,24 @@
+{
+  "model": "blstm",
+  "name": "blstm",
+  "parameters": 2501890,
+  "steps": 26000,
+  "batch": 16,
+  "examples_seen": 416000,
+  "wall_minutes": 92.0,
+  "mean_ms_per_step": 213,
+  "diverged": false,
+  "best": {
+    "epoch": 30,
+    "step": 24000,
+    "minutes": 86.5,
+    "val_clean_sisdri": 8.08,
+    "val_noisy_sisdri": 4.97
+  },
+  "final": {
+    "epoch": 32,
+    "val_clean_sisdri": 8.09,
+    "val_noisy_sisdri": 4.95
+  },
+  "finished": "2026-12-13T14:32:34"
+}

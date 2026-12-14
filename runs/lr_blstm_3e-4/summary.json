@@ -1,0 +1,24 @@
+{
+  "model": "blstm",
+  "name": "lr_blstm_3e-4",
+  "parameters": 2501890,
+  "steps": 2000,
+  "batch": 16,
+  "examples_seen": 32000,
+  "wall_minutes": 8.1,
+  "mean_ms_per_step": 227,
+  "diverged": false,
+  "best": {
+    "epoch": 8,
+    "step": 2000,
+    "minutes": 8.1,
+    "val_clean_sisdri": 3.99,
+    "val_noisy_sisdri": 2.94
+  },
+  "final": {
+    "epoch": 8,
+    "val_clean_sisdri": 3.99,
+    "val_noisy_sisdri": 2.94
+  },
+  "finished": "2026-12-13T12:36:46"
+}

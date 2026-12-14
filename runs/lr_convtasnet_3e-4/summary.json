@@ -1,0 +1,24 @@
+{
+  "model": "convtasnet",
+  "name": "lr_convtasnet_3e-4",
+  "parameters": 2495537,
+  "steps": 2000,
+  "batch": 4,
+  "examples_seen": 8000,
+  "wall_minutes": 9.5,
+  "mean_ms_per_step": 222,
+  "diverged": false,
+  "best": {
+    "epoch": 8,
+    "step": 2000,
+    "minutes": 9.5,
+    "val_clean_sisdri": 3.68,
+    "val_noisy_sisdri": 2.66
+  },
+  "final": {
+    "epoch": 8,
+    "val_clean_sisdri": 3.68,
+    "val_noisy_sisdri": 2.66
+  },
+  "finished": "2026-12-13T05:51:15"
+}

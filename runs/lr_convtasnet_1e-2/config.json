@@ -1,0 +1,28 @@
+{
+  "args": {
+    "model": "convtasnet",
+    "name": "lr_convtasnet_1e-2",
+    "steps": 29000,
+    "stop_at": 2000,
+    "batch": 4,
+    "lr": 0.01,
+    "steps_per_epoch": 250,
+    "augment": false,
+    "amp": true,
+    "resume": false,
+    "abort_on_divergence": true,
+    "seed": 0
+  },
+  "parameters": 2495537,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "torch": "2.7.1+cu128",
+  "train_hours": 99.5,
+  "train_speakers": 251,
+  "val_speakers": 40,
+  "val_mixtures": {
+    "clean": 300,
+    "noisy": 300
+  },
+  "started": "2026-12-13T06:01:05",
+  "resumed": false
+}

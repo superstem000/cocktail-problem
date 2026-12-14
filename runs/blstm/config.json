@@ -1,0 +1,28 @@
+{
+  "args": {
+    "model": "blstm",
+    "name": "blstm",
+    "steps": 26000,
+    "stop_at": null,
+    "batch": 16,
+    "lr": 0.001,
+    "steps_per_epoch": 1000,
+    "augment": false,
+    "amp": false,
+    "resume": true,
+    "abort_on_divergence": false,
+    "seed": 0
+  },
+  "parameters": 2501890,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "torch": "2.7.1+cu128",
+  "train_hours": 99.5,
+  "train_speakers": 251,
+  "val_speakers": 40,
+  "val_mixtures": {
+    "clean": 300,
+    "noisy": 300
+  },
+  "started": "2026-12-13T13:08:49",
+  "resumed": true
+}
